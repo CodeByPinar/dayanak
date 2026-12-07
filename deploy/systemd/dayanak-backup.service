@@ -1,0 +1,9 @@
+[Unit]
+Description=Dayanak - veritabani yedegi
+After=mariadb.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/dayanak/deploy/backup.sh
+Nice=10
+IOSchedulingClass=idle

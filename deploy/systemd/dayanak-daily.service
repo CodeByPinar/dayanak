@@ -1,0 +1,9 @@
+[Unit]
+Description=Dayanak - gunluk gorev (hatirlatma e-postalari)
+After=mariadb.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=dayanak
+ExecStart=/usr/bin/php /opt/dayanak/bin/daily.php
