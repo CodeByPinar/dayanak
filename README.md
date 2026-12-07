@@ -17,6 +17,8 @@ Bir kesintide hangi işin önce döneceğini, ne kadar sürede dönmesi gerekti�
 
 ISO 22301 (madde 8.2 etki analizi, 8.4 planlar, 8.5 tatbikat), ISO 27001 A.5.29 / A.5.30 ve BDDK, SPK, EPDK gibi düzenleyicilerin iş sürekliliği beklentileri için kanıt üretir.
 
+> **Kullanım kılavuzu:** [Dayanak-Kullanim-Kilavuzu.pdf](docs/kilavuz/Dayanak-Kullanim-Kilavuzu.pdf) (36 sayfa, A4). Kavramlar, roller, iş etki analizi, kaynaklar ve açıklar, planlar ve sürümler, çağrı listesi, tatbikat, kesinti anında yapılacaklar, bulgular, rapor, yönetim, önerilen çalışma düzeni ve sık sorulan sorular.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/panel-dark.png">
   <img src="docs/screenshots/panel-light.png" alt="Dayanak paneli: onay bekleyen analiz ve plan, açık sayısı, onaylı analiz ve plan oranı, son 12 ayın tatbikatı, açık bulgular, öncelikli açıklar ve yaklaşan tatbikatlar">
@@ -372,7 +374,7 @@ DAYANAK_CONFIG=tests/config.test.php php tests/run.php
 bin/         migrate, create-user, seed-demo, daily
 database/    migration'lar (tablolar, tetikleyiciler)
 deploy/      install.sh, backup.sh, nginx, php-fpm, systemd
-docs/        ekran görüntüleri
+docs/        ekran görüntüleri ve kullanım kılavuzu (PDF)
 public/      index.php ve statik dosyalar
 src/         alan sınıfları, LDAP, SMTP ve route'lar
 templates/   sayfa şablonları
