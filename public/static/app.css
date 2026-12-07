@@ -505,11 +505,6 @@ details.upload form { margin-top: .85rem; }
 .tabs a:hover { text-decoration: none; background: var(--surface); color: var(--ink); }
 .tabs a.on { background: var(--surface); color: var(--brand); box-shadow: var(--shadow-md); }
 .tabs .n { opacity: .65; margin-left: .3rem; font-variant-numeric: tabular-nums; }
-.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
-.timeline li { position: relative; border-left: 2px solid var(--line); padding: .05rem 0 .05rem .95rem; }
-.timeline li::before { content: ""; position: absolute; left: -6px; top: .35rem; width: 10px; height: 10px; border-radius: 50%; background: var(--surface); border: 2px solid var(--brand); }
-.timeline li b { display: block; font-size: .86rem; }
-.timeline li p { margin: .2rem 0 0; }
 .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; }
 .section-head h2 { margin-bottom: .6rem; }
 .section-head > a { font-weight: 550; }
@@ -791,3 +786,4 @@ ol.steps li { padding: .45rem .6rem; border: 1px solid var(--line); border-radiu
 details.card > summary { cursor: pointer; list-style: revert; }
 details.card[open] > summary { margin-bottom: .8rem; }
 ul.plain { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
+.timeline li p { margin: 0; }

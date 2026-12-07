@@ -24,9 +24,9 @@ table.grid { width: 100%; border-collapse: collapse; margin-top: 3mm; }
 .grid thead th { background: #0f766e; color: #fff; font-weight: 600; }
 .grid thead { display: table-header-group; }
 .grid tr { page-break-inside: avoid; break-inside: avoid; }
-.grid .group-row th { background: #f1ebff; color: #0f766e; }
+.grid .group-row th { background: #e6f4f1; color: #0f766e; }
 .grid td.code { font-family: Consolas, monospace; white-space: nowrap; font-weight: 600; }
-.grid td.num { text-align: right; }
+.grid td.num { text-align: right; white-space: nowrap; }
 .sp { color: #b3261e; font-weight: 600; }
 .doc-foot { margin-top: 6mm; border-top: 1px solid #c8ced6; padding-top: 3mm; }
 .doc-foot code, code.hash { font-family: Consolas, monospace; word-break: break-all; }

@@ -17,9 +17,17 @@ Bir kesintide hangi işin önce döneceğini, ne kadar sürede dönmesi gerekti�
 
 ISO 22301 (madde 8.2 etki analizi, 8.4 planlar, 8.5 tatbikat), ISO 27001 A.5.29 / A.5.30 ve BDDK, SPK, EPDK gibi düzenleyicilerin iş sürekliliği beklentileri için kanıt üretir.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/panel-dark.png">
+  <img src="docs/screenshots/panel-light.png" alt="Dayanak paneli: onay bekleyen analiz ve plan, açık sayısı, onaylı analiz ve plan oranı, son 12 ayın tatbikatı, açık bulgular, öncelikli açıklar ve yaklaşan tatbikatlar">
+</picture>
+
+<sub>Panel. Görüntüler demo verisinden alındı; GitHub koyu temadaysanız koyu tema görünür.</sub>
+
 ## İçindekiler
 
 - [Ne yapar](#ne-yapar)
+- [Ekranlar](#ekranlar)
 - [Nasıl çalışır](#nasıl-çalışır)
 - [Roller](#roller)
 - [Kurulum](#kurulum)
@@ -37,11 +45,113 @@ ISO 22301 (madde 8.2 etki analizi, 8.4 planlar, 8.5 tatbikat), ISO 27001 A.5.29 
 | **Açıklar** | Kendiliğinden hesaplanır: kurtarma süresi hedefe yetmiyor, yedekleme aralığı veri kaybı hedefini tutmuyor, kurtarma süresi bilinmiyor, yedeği yok, geri dönüş denenmedi, planı yok, tatbikatta hedef aşıldı, gözden geçirme gecikti. |
 | **Planlar** | Senaryoya göre (BT kesintisi, bina kaybı, personel kaybı, tedarikçi kaybı, siber saldırı). Ne zaman ve kim devreye alır, toplanma yeri, kurtarılacak süreçler ve dört aşamada adımlar. Onaylanan her sürüm kopyalanır; basılı çıktısı alınır. |
 | **Çağrı listesi** | Kim kimi arar, yedeği kim. Numaraların en son ne zaman doğrulandığı; eskiyenler işaretlenir. Cepte taşınacak basılı çıktı. |
-| **Tatbikat** | Masa başı, adım adım gözden geçirme, simülasyon ya da tam ölçekli. Süreç başına ölçülen süre hedefle karşılaştırılır. Çıkan eksikler bulgu olarak açılır. |
+| **Tatbikat** | Masa başı, adım adım gözden geçirme, canlandırma ya da gerçek kurtarma testi. Süreç başına ölçülen süre hedefle karşılaştırılır. Çıkan eksikler bulgu olarak açılır. |
 | **Kesinti kaydı** | Gerçek kesintide etkilenen süreçler, devreye alınan plan ve değiştirilemez zaman çizelgesi. Her süreç için durma ve dönme zamanı; RTO aşıldıysa görünür. Kapanışta sonradan değerlendirme zorunlu. |
 | **Bulgular** | Tatbikat, kesinti ya da denetimden. Sorumlu, son tarih ve kapatırken ne yapıldığı. |
 | **Rapor** | Süreçler ve hedefler, planlar, son 12 ayın tatbikat ve kesintileri, açık bulgular ve açıklar. Yazdırılır ya da PDF olarak kaydedilir. |
 | **E-posta** | Kişi başına günde bir özet: onay bekleyen analiz ve planlar, yaklaşan tatbikat, son tarihi yaklaşan bulgular, gözden geçirme tarihi gelenler. |
+
+## Ekranlar
+
+### Süreç ve etki analizi
+
+Hedefler, zamana göre etki tablosu, bu sürece ait açıklar ve bağımlılıklar tek sayfada. Onaylı analiz kilitlidir.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/surec-dark.png">
+  <img src="docs/screenshots/surec-light.png" alt="Süreç sayfası: MTPD, RTO, RPO, zamana göre etki tablosu, açıklar ve bağımlılıklar">
+</picture>
+
+### Açıklar
+
+Hedefle eldeki imkân arasındaki farklar, türe göre süzülür. Kaynak ya da süreç düzeltilince kendiliğinden kaybolur.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/aciklar-dark.png">
+  <img src="docs/screenshots/aciklar-light.png" alt="Açıklar sayfası: kurtarma süresi yetmiyor, veri kaybı hedefi tutmuyor, yedeği yok, planı yok gibi sekmeler ve tablo">
+</picture>
+
+### Kesinti kaydı
+
+Etkilenen süreçler hedefle karşılaştırılır; RTO'yu aşan süre turuncu görünür. Zaman çizelgesi değiştirilemez.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/kesinti-dark.png">
+  <img src="docs/screenshots/kesinti-light.png" alt="Kesinti sayfası: etkilenen süreçler, hedef ve kesinti süresi, devreye alınan plan, zaman çizelgesi">
+</picture>
+
+<details>
+<summary><b>Süreç listesi</b></summary>
+<br>
+
+Önceliğe göre sıralı (en kısa RTO önce). Her satırda hedefler, bağımlılık sayısı, onaylı plan ve açık sayısı.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/surecler-dark.png">
+  <img src="docs/screenshots/surecler-light.png" alt="Süreç listesi: sahip, öncelik, MTPD, RTO, RPO, bağımlılık, plan, açık ve durum sütunları">
+</picture>
+</details>
+
+<details>
+<summary><b>Süreklilik planı</b></summary>
+<br>
+
+Ne zaman ve kim devreye alır, toplanma yeri, kapsadığı süreçler ve dört aşamada adımlar. Onaylı plan değişmez; yeni sürüm başlatılır.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/plan-dark.png">
+  <img src="docs/screenshots/plan-light.png" alt="Plan sayfası: devreye alma koşulu, toplanma yeri, kapsadığı süreçler, aşamalara göre adımlar">
+</picture>
+</details>
+
+<details>
+<summary><b>Planın basılı kopyası</b></summary>
+<br>
+
+Kesintide elde olacak çıktı: süreçler, sistemler yokken nasıl çalışılacağı, adımlar ve "yapıldı" sütunu. Onaysız plan "TASLAK" filigranıyla basılır.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/plan-basili-dark.png">
+  <img src="docs/screenshots/plan-basili-light.png" alt="Planın yazdırılabilir kopyası: kurtarılacak süreçler tablosu ve adımlar">
+</picture>
+</details>
+
+<details>
+<summary><b>Çağrı listesi</b></summary>
+<br>
+
+Girintili kişiyi bir üstündeki arar. Doğrulama tarihi eskiyen numara turuncu görünür.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/cagri-listesi-dark.png">
+  <img src="docs/screenshots/cagri-listesi-light.png" alt="Çağrı listesi: kişi, ekip, telefon, yedeği ve doğrulama tarihi">
+</picture>
+</details>
+
+<details>
+<summary><b>Tatbikat</b></summary>
+<br>
+
+Senaryo, hedefler, katılanlar, süreç başına ölçülen süre ve tatbikattan çıkan bulgular.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/tatbikat-dark.png">
+  <img src="docs/screenshots/tatbikat-light.png" alt="Tatbikat sayfası: senaryo, sonuç, hedef ve ölçülen süre, bulgular">
+</picture>
+</details>
+
+<details>
+<summary><b>Rapor</b></summary>
+<br>
+
+Denetçiye verilecek özet: süreçler ve hedefler, planlar, son 12 ayın tatbikat ve kesintileri, açık bulgular ve açıklar.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/rapor-dark.png">
+  <img src="docs/screenshots/rapor-light.png" alt="İş sürekliliği raporu: özet sayılar ve süreçler tablosu">
+</picture>
+</details>
+
 
 ## Nasıl çalışır
 
@@ -262,6 +372,7 @@ DAYANAK_CONFIG=tests/config.test.php php tests/run.php
 bin/         migrate, create-user, seed-demo, daily
 database/    migration'lar (tablolar, tetikleyiciler)
 deploy/      install.sh, backup.sh, nginx, php-fpm, systemd
+docs/        ekran görüntüleri
 public/      index.php ve statik dosyalar
 src/         alan sınıfları, LDAP, SMTP ve route'lar
 templates/   sayfa şablonları
